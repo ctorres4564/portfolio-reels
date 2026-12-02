@@ -71,6 +71,11 @@ p{margin:0}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .rules div{border-top:2px solid var(--ink);padding-top:10px}
 .rules p{font-size:15px;color:var(--mute);margin-top:6px}
+.any{background:var(--yel);color:var(--yelInk)}
+.any .lead,.any .note{color:var(--yelInk)}
+.any .lead{margin-top:12px}
+.chips{list-style:none;padding:0;margin:22px 0 14px;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{background:#fff;color:#101418;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
 .end{background:var(--ink);color:var(--bg)}
 .end .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:center}
 .end p{color:color-mix(in srgb,var(--bg) 72%,transparent);margin-top:12px}
@@ -85,7 +90,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:20px 16px}
 </head>
 <body>
 <header class="band top wrap">
-  <div class="brand">Claudio · Reels para profissionais</div>
+  <div class="brand">Claudio · Reels para qualquer profissão</div>
   <a class="cta" href="#contato">Quero conversar</a>
 </header>
 
@@ -94,7 +99,7 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:20px 16px}
     <h1>Vídeos curtos que explicam o seu trabalho, com o seu cuidado técnico.</h1>
   </div>
   <div>
-    <p class="lead">Roteiro, narração, animação e legenda prontos para o Instagram. Cada profissão ganha uma identidade própria e um estilo visual que combina com o tema.</p>
+    <p class="lead">Roteiro, narração, animação e legenda prontos para o Instagram, <strong>para qualquer profissão</strong>. Cada profissional ganha uma identidade própria e um estilo visual que combina com o tema.</p>
   </div>
 </section>
 
@@ -103,6 +108,15 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:20px 16px}
     <div class="strip" id="strip"></div>
     <div class="ctrl"><button class="nav" id="prev" aria-label="Anterior">‹</button><button class="nav" id="next" aria-label="Próximo">›</button></div>
     <p class="note">Peças de demonstração: os três profissionais são fictícios. Toque em um vídeo para assistir com som.</p>
+  </div>
+</section>
+
+<section class="band any">
+  <div class="wrap">
+    <h2>Advocacia, psicologia e musicoterapia são só exemplos.</h2>
+    <p class="lead">O mesmo método serve para qualquer profissional que precise explicar o próprio trabalho de um jeito simples.</p>
+    <ul class="chips" id="chips"></ul>
+    <p class="note">Não achou a sua área? Ela também cabe aqui.</p>
   </div>
 </section>
 
@@ -146,8 +160,8 @@ footer{font-size:13px;color:var(--mute);text-align:center;padding:20px 16px}
 <section class="band end" id="contato">
   <div class="wrap">
     <div>
-      <h2>Vamos montar os primeiros vídeos do seu perfil?</h2>
-      <p>Conte a sua área e os temas que mais ouve no consultório ou no escritório. Eu volto com uma proposta de roteiro e um estilo para testar.</p>
+      <h2>Seja qual for a sua profissão, vamos montar os primeiros vídeos do seu perfil?</h2>
+      <p>Conte qual é a sua área e os temas que mais ouve no consultório ou no escritório. Eu volto com uma proposta de roteiro e um estilo para testar.</p>
     </div>
     <div class="contact">
       <a class="cta" href="https://wa.me/5521993755733">Chamar no WhatsApp</a>
@@ -172,7 +186,9 @@ const ID=[
  {img:'lm',n:'Dra. Marina Costa',a:'Psicologia clínica',d:'Sálvia e terracota, formas orgânicas, voz acolhedora.',sw:['#34493F','#C9785A','#F5EFE6']},
  {img:'lr',n:'Rafael Nogueira',a:'Musicoterapia',d:'Cobalto e amarelo-sol, equalizador no logo, voz calorosa.',sw:['#2B3FA0','#F4C04E','#FAF6EE']}
 ];
+const AREAS=['Fonoaudiologia','Fisioterapia','Nutrição','Odontologia','Psicologia','Psicopedagogia','Terapia ocupacional','Medicina','Enfermagem','Musicoterapia','Educação física','Advocacia','Contabilidade','Arquitetura','Engenharia','Veterinária','Corretagem de imóveis','Consultoria'];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('chips').innerHTML=AREAS.map(a=>`<li>${esc(a)}</li>`).join('');
 const strip=document.getElementById('strip');
 strip.innerHTML=R.map((r,i)=>`<article class="card"><div class="ph" id="ph${i}"><video src="v/${r.f}.mp4" poster="v/${r.p}.jpg" preload="none" playsinline></video><button aria-label="Assistir: ${esc(r.t)}"><span></span></button></div><div class="meta"><div class="who"><i style="background:${r.c}"></i>${esc(r.who)}</div><h3>${esc(r.t)}</h3></div><span class="tag">${esc(r.s)}</span></article>`).join('');
 const vids=[...strip.querySelectorAll('video')];
