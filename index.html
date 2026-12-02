@@ -13,7 +13,7 @@
    COLOUR white ground, ink #101418, one yellow slab #ffd84a for the approval step; night #101418
    TYPE Manrope 800 for titles + Manrope for text
    LAYOUT title across the top, the phone row full width beneath; phone: title, swipeable phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#f1f2f4);--mute:light-dark(#4d5560,#a9b0ba);--line:light-dark(#e3e6ea,#2a3038);--panel:light-dark(#f5f6f8,#181d24);--yel:#ffd84a;--yelInk:#1b1500}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#f1f2f4);--mute:light-dark(#4d5560,#a9b0ba);--line:light-dark(#e3e6ea,#2a3038);--panel:light-dark(#f5f6f8,#181d24);--yel:#F2CF6B;--yelInk:#1b1500}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -71,11 +71,11 @@ p{margin:0}
 .rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 .rules div{border-top:2px solid var(--ink);padding-top:10px}
 .rules p{font-size:15px;color:var(--mute);margin-top:6px}
-.any{background:var(--yel);color:var(--yelInk)}
-.any .lead,.any .note{color:var(--yelInk)}
+.any{background:light-dark(#FAF3DC,#1B2027);color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.any .lead,.any .note{color:var(--mute)}
 .any .lead{margin-top:12px}
 .chips{list-style:none;padding:0;margin:22px 0 14px;display:flex;flex-wrap:wrap;gap:10px}
-.chips li{background:#fff;color:#101418;border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.chips li{background:var(--bg);color:var(--ink);border:1px solid light-dark(#E6D9AE,#343B45);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
 .end{background:var(--ink);color:var(--bg)}
 .end .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:center}
 .end p{color:color-mix(in srgb,var(--bg) 72%,transparent);margin-top:12px}
